@@ -118,8 +118,9 @@ function DiscoverContent() {
       });
       await addToWatchlist(coupleId, item.id, 'him', item.media_type || (item.name ? 'tv' : 'movie'));
       setAddedIds(prev => new Set([...prev, item.id]));
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
+      alert(err.message || 'Failed to add to watchlist. Please check your Supabase environment variables on Vercel.');
     } finally {
       setAddingId(null);
     }

@@ -77,8 +77,9 @@ function MediaDetailContent({ params }: { params: Promise<{ id: string }> }) {
       await addToWatchlist(coupleId, media.id, 'him', mediaType as 'movie' | 'tv');
       setAdded(true);
       setOnWatchlist(true);
-    } catch {
-      // ignore
+    } catch (err: any) {
+      console.error(err);
+      alert(err.message || 'Failed to add to watchlist. Please check your Supabase environment variables on Vercel.');
     } finally {
       setAdding(false);
     }
